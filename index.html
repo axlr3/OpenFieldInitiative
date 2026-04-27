@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Pitch Initiative | Affordable Youth Soccer in Redmond, WA</title>
+  <meta name="description" content="Open Pitch Initiative provides affordable and free soccer camp opportunities to talented youth players in Redmond, Washington. Run by ECNL players volunteering their time." />
+  <meta name="keywords" content="youth soccer, nonprofit soccer, free soccer camps, Redmond WA soccer, affordable soccer camps, Open Pitch Initiative" />
+  <meta property="og:title" content="Open Pitch Initiative | Opening Doors Through Soccer" />
+  <meta property="og:description" content="Creating opportunities for players with talent, passion, and dreams. Affordable and free soccer camps in Redmond, WA." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0B3D2E',
+            'primary-light': '#1B6B4A',
+            'primary-dark': '#072A1F',
+            accent: '#C8A84E',
+            'accent-light': '#D4B85A',
+            'accent-dark': '#B89640',
+            surface: '#F7F7F5',
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #0B3D2E; border-radius: 4px; }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+    @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes scrollDown { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(12px)} }
+    @keyframes pulseGlow { 0%,100%{box-shadow:0 0 20px rgba(200,168,78,0.3)} 50%{box-shadow:0 0 40px rgba(200,168,78,0.6)} }
+
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-scroll-down { animation: scrollDown 1.5s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+
+    .btn-shine { position:relative; overflow:hidden; }
+    .btn-shine::before { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent); transition:left 0.5s; }
+    .btn-shine:hover::before { left:100%; }
+
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+
+    .section-reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+    .section-reveal.visible { opacity:1; transform:translateY(0); }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(200,168,78,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(27,107,74,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(200,168,78,0.08) 0%, transparent 60%);
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-gradient-to-b from-black/40 to-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#" class="flex items-center gap-2">
+          <div id="nav-logo-bg" class="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 bg-white/10 border border-white/20">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 transition-colors duration-300 text-accent" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20"/><path d="M12 7v10M7 12h10"/></svg>
+          </div>
+          <div>
+            <span id="nav-brand" class="text-lg font-bold tracking-tight transition-colors duration-300 text-white">Open Pitch</span>
+            <span class="text-lg font-light tracking-tight ml-1 transition-colors duration-300" style="color:#D4B85A">Initiative</span>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="#about" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/80 hover:text-white hover:bg-white/10">About</a>
+          <a href="#programs" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/80 hover:text-white hover:bg-white/10">Programs</a>
+          <a href="#schedule" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/80 hover:text-white hover:bg-white/10">Schedule</a>
+          <a href="#impact" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/80 hover:text-white hover:bg-white/10">Impact</a>
+          <a href="#contact" class="nav-link px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-white/80 hover:text-white hover:bg-white/10">Contact</a>
+          <a href="#donate" class="ml-4 bg-accent hover:bg-accent-light text-black px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 btn-shine">Donate Now</a>
+        </div>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10" aria-label="Toggle menu">
+          <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="lg:hidden transition-all duration-300 overflow-hidden max-h-0 opacity-0">
+      <div class="bg-white border-t border-gray-100 shadow-xl">
+        <div class="px-4 py-6 space-y-1">
+          <a href="#about" class="mobile-link block px-4 py-3 text-gray-700 hover:text-primary hover:bg-primary/5 rounded-xl font-medium">About</a>
+          <a href="#programs" class="mobile-link block px-4 py-3 text-gray-700 hover:text-primary hover:bg-primary/5 rounded-xl font-medium">Programs</a>
+          <a href="#schedule" class="mobile-link block px-4 py-3 text-gray-700 hover:text-primary hover:bg-primary/5 rounded-xl font-medium">Schedule</a>
+          <a href="#impact" class="mobile-link block px-4 py-3 text-gray-700 hover:text-primary hover:bg-primary/5 rounded-xl font-medium">Impact</a>
+          <a href="#contact" class="mobile-link block px-4 py-3 text-gray-700 hover:text-primary hover:bg-primary/5 rounded-xl font-medium">Contact</a>
+          <div class="pt-4"><a href="#donate" class="mobile-link block bg-accent hover:bg-accent-light text-black px-6 py-3.5 rounded-full text-center font-bold transition-all">Donate Now</a></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#072A1F] via-[#0B3D2E] to-[#1B6B4A]"></div>
+    <div class="absolute inset-0 hero-pattern"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60"></div>
+    <div class="absolute inset-0 opacity-[0.04]">
+      <div class="absolute top-1/2 left-0 right-0 h-px bg-white"></div>
+      <div class="absolute top-[15%] left-[25%] right-[25%] h-[70%] border border-white rounded-sm"></div>
+      <div class="absolute top-[30%] left-[40%] right-[40%] h-[40%] border border-white rounded-sm"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 border border-white rounded-full"></div>
+    </div>
+    <div class="absolute top-1/4 right-[10%] w-64 h-64 rounded-full border border-accent/10 animate-float"></div>
+    <div class="absolute bottom-1/3 left-[5%] w-40 h-40 rounded-full border border-white/5 animate-float" style="animation-delay:3s"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+      <div class="animate-fade-in-up">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-5 py-2 mb-8">
+          <div class="w-2 h-2 bg-accent rounded-full"></div>
+          <span class="text-white/90 text-sm font-medium tracking-wide">Redmond, Washington</span>
+        </div>
+        <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.1] mb-6">Opening Doors<br><span class="text-accent">Through Soccer</span></h1>
+        <p class="text-lg sm:text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed font-light">Creating opportunities for players with talent,<br class="hidden sm:block"> passion, and dreams.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#donate" class="group bg-accent hover:bg-accent-light text-black px-8 py-4 rounded-full text-base font-bold transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 btn-shine flex items-center gap-2"><span>Donate Now</span><svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+          <a href="#contact" class="group bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full text-base font-bold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex items-center gap-2"><span>Register Player</span><svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+        </div>
+      </div>
+      <div class="mt-20 animate-fade-in-up" style="animation-delay:0.6s">
+        <div class="inline-flex items-center gap-2 mb-5">
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="text-white/50 text-xs tracking-widest uppercase font-semibold">2026 Summer Camps</span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0">
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-r-none px-6 py-3 flex items-center gap-3"><div class="w-2 h-2 bg-accent rounded-full shrink-0"></div><div class="text-left"><div class="text-white font-bold text-sm sm:text-base">July 6–10</div><div class="text-white/40 text-xs">Camp 1</div></div></div>
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-none px-6 py-3 flex items-center gap-3"><div class="w-2 h-2 bg-accent rounded-full shrink-0"></div><div class="text-left"><div class="text-white font-bold text-sm sm:text-base">July 20–24</div><div class="text-white/40 text-xs">Camp 2</div></div></div>
+          <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-l-none px-6 py-3 flex items-center gap-3"><div class="w-2 h-2 bg-accent rounded-full shrink-0"></div><div class="text-left"><div class="text-white font-bold text-sm sm:text-base">August 10–14</div><div class="text-white/40 text-xs">Camp 3</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2"><a href="#about" class="flex flex-col items-center gap-2 text-white/50 hover:text-white/80 transition-colors"><span class="text-xs tracking-widest uppercase">Scroll</span><svg class="w-5 h-5 animate-scroll-down" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a></div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="py-24 sm:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+        <div class="section-reveal">
+          <span class="text-accent font-semibold text-sm tracking-widest uppercase">Our Mission</span>
+          <h2 class="font-heading text-4xl sm:text-5xl font-bold text-primary mt-4 mb-6 leading-tight">Every Player Deserves a Chance to <span class="text-accent">Shine</span></h2>
+          <div class="space-y-5 text-gray-600 leading-relaxed">
+            <p class="text-lg"><strong class="text-primary">Open Pitch Initiative</strong> is a nonprofit organization based in Redmond, Washington, dedicated to providing affordable and free soccer camp opportunities to talented young players who cannot afford expensive club fees or programs.</p>
+            <p>We believe that financial barriers should never stand between a passionate athlete and their dreams. Our summer camps are run by ECNL soccer players who volunteer their time to coach, mentor, and inspire the next generation — creating a supportive environment where every kid can grow as a player and as a person.</p>
+            <p>Through the generosity of donors, sponsors, and volunteers, we're building a pathway for the next generation of soccer players to reach their full potential.</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#programs" class="bg-primary hover:bg-primary-light text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg btn-shine">Our Camps</a>
+            <a href="#donate" class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5">Support Our Mission</a>
+          </div>
+        </div>
+        <div class="section-reveal relative">
+          <div class="absolute -top-6 -right-6 w-full h-full bg-accent/10 rounded-3xl"></div>
+          <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/10 rounded-full"></div>
+          <div class="relative rounded-3xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-primary via-primary-light to-primary">
+            <div class="absolute inset-0 flex items-center justify-center"><div class="text-center text-white/90 p-8"><div class="text-8xl mb-4">⚽</div><div class="font-heading text-2xl font-bold">Redmond, Washington</div><div class="text-white/60 mt-2">Opening Doors Through Soccer</div></div></div>
+            <div class="absolute top-8 right-8 w-20 h-20 border-2 border-white/20 rounded-full"></div>
+            <div class="absolute bottom-12 left-8 w-12 h-12 border-2 border-accent/30 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group bg-surface hover:bg-white p-8 rounded-2xl transition-all duration-300 card-hover border border-transparent hover:border-gray-200 hover:shadow-xl section-reveal">
+          <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center transition-colors duration-300 mb-6"><svg class="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+          <h3 class="text-lg font-bold text-primary mb-3">Passion-First</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">We believe every child deserves the chance to play, regardless of their family's financial situation.</p>
+        </div>
+        <div class="group bg-surface hover:bg-white p-8 rounded-2xl transition-all duration-300 card-hover border border-transparent hover:border-gray-200 hover:shadow-xl section-reveal">
+          <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center transition-colors duration-300 mb-6"><svg class="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <h3 class="text-lg font-bold text-primary mb-3">Equal Access</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Leveling the playing field so talent and dedication—not money—determine opportunities.</p>
+        </div>
+        <div class="group bg-surface hover:bg-white p-8 rounded-2xl transition-all duration-300 card-hover border border-transparent hover:border-gray-200 hover:shadow-xl section-reveal">
+          <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center transition-colors duration-300 mb-6"><svg class="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <h3 class="text-lg font-bold text-primary mb-3">Player Development</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Mentorship from competitive ECNL players who volunteer to share what they've learned.</p>
+        </div>
+        <div class="group bg-surface hover:bg-white p-8 rounded-2xl transition-all duration-300 card-hover border border-transparent hover:border-gray-200 hover:shadow-xl section-reveal">
+          <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center transition-colors duration-300 mb-6"><svg class="w-6 h-6 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+          <h3 class="text-lg font-bold text-primary mb-3">Community Driven</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Built by the community, for the community — powered by volunteers, donors, and partners who care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRAMS ==================== -->
+  <section id="programs" class="py-24 sm:py-32 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal text-center max-w-3xl mx-auto mb-20">
+        <span class="text-accent font-semibold text-sm tracking-widest uppercase">What We Offer</span>
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold text-primary mt-4 mb-6">2026 Summer Camps</h2>
+        <p class="text-gray-600 text-lg leading-relaxed">Three weeks of camp designed to develop skills, build confidence, and give every player a chance to grow — no matter their financial situation.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mb-16">
+        <div class="group bg-white rounded-3xl overflow-hidden card-hover border border-gray-100 text-center section-reveal">
+          <div class="h-2 bg-gradient-to-r from-primary to-accent"></div>
+          <div class="p-8 sm:p-10">
+            <div class="w-16 h-16 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 transition-colors duration-300"><svg class="w-8 h-8 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+            <span class="text-accent text-xs font-bold tracking-widest uppercase">Camp 1</span>
+            <h3 class="text-2xl font-bold text-primary mt-2 mb-2">Week One</h3>
+            <div class="text-3xl font-bold text-primary mt-4 mb-2">July 6–10</div>
+            <p class="text-gray-500 text-sm mt-4">5 days of skills, drills, and game play</p>
+          </div>
+        </div>
+        <div class="group bg-white rounded-3xl overflow-hidden card-hover border border-gray-100 text-center section-reveal">
+          <div class="h-2 bg-gradient-to-r from-primary to-accent"></div>
+          <div class="p-8 sm:p-10">
+            <div class="w-16 h-16 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 transition-colors duration-300"><svg class="w-8 h-8 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+            <span class="text-accent text-xs font-bold tracking-widest uppercase">Camp 2</span>
+            <h3 class="text-2xl font-bold text-primary mt-2 mb-2">Week Two</h3>
+            <div class="text-3xl font-bold text-primary mt-4 mb-2">July 20–24</div>
+            <p class="text-gray-500 text-sm mt-4">5 days of skills, drills, and game play</p>
+          </div>
+        </div>
+        <div class="group bg-white rounded-3xl overflow-hidden card-hover border border-gray-100 text-center section-reveal">
+          <div class="h-2 bg-gradient-to-r from-primary to-accent"></div>
+          <div class="p-8 sm:p-10">
+            <div class="w-16 h-16 bg-primary/10 group-hover:bg-primary rounded-2xl flex items-center justify-center mx-auto mb-6 transition-colors duration-300"><svg class="w-8 h-8 text-primary group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+            <span class="text-accent text-xs font-bold tracking-widest uppercase">Camp 3</span>
+            <h3 class="text-2xl font-bold text-primary mt-2 mb-2">Week Three</h3>
+            <div class="text-3xl font-bold text-primary mt-4 mb-2">August 10–14</div>
+            <p class="text-gray-500 text-sm mt-4">5 days of skills, drills, and game play</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-gray-100 section-reveal">
+        <h3 class="text-xl font-bold text-primary mb-8 text-center">What to Expect</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex items-start gap-3"><div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"><svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><span class="text-gray-600 text-sm leading-relaxed">Led by ECNL soccer players who volunteer their time</span></div>
+          <div class="flex items-start gap-3"><div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"><svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div><span class="text-gray-600 text-sm leading-relaxed">Small group sizes for personalized attention</span></div>
+          <div class="flex items-start gap-3"><div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"><svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="text-gray-600 text-sm leading-relaxed">Skills, drills, scrimmages, and fun</span></div>
+          <div class="flex items-start gap-3"><div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"><svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><span class="text-gray-600 text-sm leading-relaxed">Affordable — scholarship slots available</span></div>
+        </div>
+        <div class="mt-10 text-center"><a href="#contact" class="bg-primary hover:bg-primary-light text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg btn-shine inline-flex items-center gap-2">Register Your Player</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCHEDULE / PAYMENT / LOCATION ==================== -->
+  <section id="schedule" class="py-24 sm:py-32 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal text-center max-w-3xl mx-auto mb-20">
+        <span class="text-accent font-semibold text-sm tracking-widest uppercase">Quick Access</span>
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold text-primary mt-4 mb-6">Get Involved</h2>
+        <p class="text-gray-600 text-lg leading-relaxed">Everything you need to join our camps — schedules, registration, and field locations all in one place.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group bg-surface rounded-3xl overflow-hidden card-hover section-reveal">
+          <div class="h-1 bg-gradient-to-r from-primary to-primary-light"></div>
+          <div class="p-8 sm:p-10">
+            <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-6 shadow-lg"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <span class="text-accent text-xs font-semibold tracking-widest uppercase">Stay Up to Date</span>
+            <h3 class="text-2xl font-bold text-primary mt-2 mb-4">Schedule</h3>
+            <p class="text-gray-600 leading-relaxed mb-8">Three weeks of summer camp — July 6–10, July 20–24, and August 10–14. Find the week that works for your family.</p>
+            <a href="https://example.com/schedule" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white group-hover:bg-primary text-primary group-hover:text-white px-6 py-3 rounded-full font-semibold text-sm transition-all duration-300 hover:shadow-lg btn-shine"><span>View Schedule</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a>
+          </div>
+        </div>
+        <div id="payment" class="group bg-surface rounded-3xl overflow-hidden card-hover section-reveal">
+          <div class="h-1 bg-gradient-to-r from-accent-dark to-accent"></div>
+          <div class="p-8 sm:p-10">
+            <div class="w-14 h-14 bg-accent-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg"><svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0
